@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SEVA 2.0 is a sample digital public services portal.">
+<title>SEVA 2.0 | Government Services Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--navy:#102d63;--blue:#174a9b;--blue2:#2867c7;--ink:#172b4d;--muted:#63728a;--line:#e4eaf3;--paper:#f6f9fe;--saffron:#ed9b35;--green:#26965a;--shadow:0 12px 30px rgba(24,55,105,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f9fd;color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button,a,select{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b65f;outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:white;padding:10px;z-index:10}
+.skip-link:focus{left:10px}
+.site-header{height:82px;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);gap:24px;border-bottom:1px solid #e9eef6;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px rgba(20,45,85,.04)}
+.brand{display:flex;align-items:center;gap:12px;min-width:210px}
+.brand-mark{width:48px;height:48px;display:grid;place-items:center;position:relative}
+.brand-mark svg{width:48px;height:48px}
+.brand-name{display:block;font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--navy);line-height:1.1}
+.brand-tagline{display:block;font-size:10px;font-weight:700;color:#52627d;letter-spacing:.35px;margin-top:3px}
+.primary-navigation{display:flex;align-items:center;gap:8px}
+.primary-navigation a{font-size:14px;font-weight:650;color:#263957;padding:11px 15px;border-radius:10px;white-space:nowrap}
+.primary-navigation a:hover,.primary-navigation a.active{background:#eaf1fc;color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.language-control{display:flex;align-items:center;gap:6px;border:0;background:#f4f7fc;color:#34445f;padding:7px 10px;border-radius:10px;font-weight:600;font-size:13px}.language{border:0;background:transparent;color:#34445f;padding:3px 2px;font-weight:650;max-width:145px;cursor:pointer}
+.login-btn,.primary-btn{border:0;background:var(--navy);color:#fff;font-weight:700;padding:12px 23px;border-radius:12px;cursor:pointer;box-shadow:0 6px 14px rgba(16,45,99,.16)}
+.login-btn:hover,.primary-btn:hover{background:#1d56a8}
+.hero-section{min-height:350px;padding:54px max(7vw,28px) 40px;position:relative;overflow:hidden;background:linear-gradient(100deg,#eaf3ff 0%,#dcecff 47%,#b9d7fa 100%)}
+.hero-section:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;right:3%;top:-240px;background:rgba(255,255,255,.28)}
+.hero-section:after{content:"";position:absolute;right:-60px;bottom:0;width:53%;height:100%;background:linear-gradient(145deg,transparent 40%,rgba(255,255,255,.3));pointer-events:none}
+.hero-inner{max-width:1220px;margin:auto;position:relative;z-index:1}
+.hero-copy{max-width:680px;position:relative;z-index:2;padding:18px 0 24px}
+.eyebrow{margin:0 0 12px;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800;color:#2860a8}
+.hero-section h1{font-size:clamp(36px,4.4vw,57px);line-height:1.08;letter-spacing:-2px;color:#102c61;margin:0 0 16px;max-width:570px}
+.hero-section .intro{font-size:18px;line-height:1.65;color:#263e65;max-width:620px;margin:0;font-weight:500}
+.search-panel{max-width:850px;display:flex;align-items:center;background:white;border:1px solid #dce6f5;border-radius:17px;padding:7px;box-shadow:0 12px 28px rgba(28,67,127,.13);position:relative;z-index:3}
+.search-icon{font-size:22px;color:#3566a9;padding:0 14px}
+.search-panel input{flex:1;min-width:0;border:0;outline:0;padding:12px 4px;color:var(--ink);font-size:15px}
+.search-panel button{padding:14px 27px;border-radius:12px}
+.hero-building{position:absolute;right:5%;bottom:0;width:min(47%,590px);height:300px;z-index:1;opacity:.95}
+.tricolor{position:absolute;right:-65px;top:55px;width:300px;height:140px;transform:rotate(-23deg);z-index:0;opacity:.95}
+.location-strip{max-width:1220px;margin:0 auto;padding:28px 28px 12px}
+.section-title{text-align:center;margin:0 0 20px;font-size:25px;letter-spacing:-.7px;color:#122e61}
+.section-title:before,.section-title:after{content:"";display:inline-block;width:min(24vw,250px);height:1px;background:#d6deeb;vertical-align:middle;margin:0 22px}
+.state-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.state-card{border:1px solid #e7edf6;border-radius:17px;min-height:108px;padding:15px;background:white;display:flex;align-items:center;justify-content:center;gap:11px;flex-direction:column;box-shadow:0 5px 14px rgba(30,55,100,.045);transition:.2s;cursor:pointer;color:#182e58;font-weight:750}
+.state-card:hover,.state-card.selected{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#9bb9e8}
+.state-symbol{font-size:28px;line-height:1}
+.state-card:nth-child(1){background:#f1f6ff}.state-card:nth-child(2){background:#fff6e9}.state-card:nth-child(3){background:#eff9f1}.state-card:nth-child(4){background:#f3f2ff}
+.quick-section{max-width:1220px;margin:8px auto 0;padding:0 28px 42px}
+.quick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.quick-card{border:1px solid #e6ebf4;border-radius:17px;min-height:112px;padding:17px 10px;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-size:14px;font-weight:750;cursor:pointer;transition:.2s;box-shadow:0 5px 13px rgba(30,55,100,.04)}
+.quick-card:hover,.quick-card.selected{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#a8c2e9}
+.quick-icon{font-size:29px;line-height:1}
+.quick-card:nth-child(1){background:#eaf3ff}.quick-card:nth-child(2){background:#edf8ef}.quick-card:nth-child(3){background:#fff0f0}.quick-card:nth-child(4){background:#f1efff}.quick-card:nth-child(5){background:#eaf3ff}.quick-card:nth-child(6){background:#fff4e8}
+.content-section{max-width:1220px;margin:0 auto;padding:20px 28px 56px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.section-heading h2{font-size:29px;letter-spacing:-1px;margin:0;color:#122e61}
+.section-heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.filter-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.filter-row label{font-size:13px;font-weight:700;color:#435570}
+.filter-row select{border:1px solid #dce4ef;background:white;border-radius:10px;padding:11px 35px 11px 13px;color:#34445f;min-width:205px}
+.service-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{background:white;border:1px solid #e5ebf4;border-radius:17px;padding:22px;box-shadow:0 6px 18px rgba(27,55,100,.045);transition:.2s}
+.service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.service-icon{width:48px;height:48px;border-radius:14px;background:#edf3ff;display:grid;place-items:center;font-size:24px}
+.service-tag{font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:#4471b2;background:#eef4ff;padding:6px 9px;border-radius:30px}
+.service-card h3{font-size:17px;margin:0 0 7px;color:#1b3158}
+.service-card p{font-size:13px;color:#65738a;line-height:1.65;min-height:43px;margin:0 0 17px}
+.service-card a{font-size:13px;font-weight:750;color:#1d57a8}
+.service-card a span{margin-left:5px}
+.empty-state{grid-column:1/-1;text-align:center;background:white;border-radius:15px;padding:32px;color:var(--muted)}
+.info-grid{max-width:1220px;margin:0 auto;padding:0 28px 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.info-panel{background:white;border:1px solid #e4eaf3;border-radius:18px;padding:26px;box-shadow:0 6px 18px rgba(27,55,100,.04)}
+.info-panel h2{font-size:22px;margin:0 0 8px;color:#15346b}
+.info-panel p{font-size:14px;color:#66758b}
+.form-row{display:flex;gap:10px;margin-top:17px}
+.form-row input,.form-field select{min-width:0;flex:1;border:1px solid #dce4ef;border-radius:10px;padding:13px 14px;background:#fff}
+.form-row button{white-space:nowrap}
+.status-note,.feedback{font-size:13px;color:#536782;margin-top:12px}
+.help-link{display:inline-flex;margin-top:10px;color:#1d57a8;font-weight:700;font-size:14px}
+.site-footer{background:#102b5c;color:#e8effb;padding:30px max(6vw,24px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}
+.site-footer p{margin:0}
+.footer-note{opacity:.76}
+@media(max-width:1000px){.site-header{padding:0 22px}.brand{min-width:auto}.primary-navigation{gap:0}.primary-navigation a{padding:10px 9px;font-size:12px}.hero-building{right:-2%;width:48%;opacity:.55}.quick-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.site-header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 18px;gap:10px}.brand-name{font-size:22px}.brand-mark,.brand-mark svg{width:40px;height:40px}.primary-navigation{order:3;width:100%;overflow:auto;justify-content:flex-start}.primary-navigation a{font-size:12px;padding:8px 10px}.header-actions{margin-left:auto}.language-control{display:flex}.language-label{display:none}.language{max-width:125px;font-size:12px}.login-btn{padding:10px 16px}.hero-section{padding:48px 22px 42px;min-height:330px}.hero-section h1{font-size:39px}.hero-section .intro{font-size:15px;max-width:470px}.hero-building{width:75%;right:-18%;height:230px;opacity:.2}.search-panel{border-radius:13px}.search-panel input{font-size:13px}.search-panel button{padding:12px 16px}.location-strip,.quick-section,.content-section{padding-left:18px;padding-right:18px}.section-title{font-size:21px}.section-title:before,.section-title:after{width:8vw;margin:0 9px}.state-grid{grid-template-columns:repeat(2,1fr);gap:10px}.state-card{min-height:92px;font-size:13px}.quick-grid{grid-template-columns:repeat(2,1fr);gap:10px}.quick-card{min-height:100px}.section-heading{align-items:flex-start;flex-direction:column}.section-heading h2{font-size:25px}.service-list{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr;padding:0 18px 40px}.form-row{flex-direction:column}.form-row button{width:100%}.site-footer{align-items:flex-start;flex-direction:column}}
+
+.auth-trigger{display:flex;align-items:center;gap:8px}
+.auth-user{display:none;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#17376e}
+.auth-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8f1ff;color:#174a9b;font-weight:800}
+.auth-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,25,52,.58);backdrop-filter:blur(5px)}
+.auth-modal.open{display:flex}
+.auth-shell{width:min(920px,100%);min-height:560px;display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 28px 90px rgba(4,20,50,.3);position:relative;animation:authEnter .22s ease-out}
+@keyframes authEnter{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.auth-visual{padding:44px 38px;background:linear-gradient(145deg,#102d63 0%,#174a9b 68%,#2867c7 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-visual:before,.auth-visual:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;width:340px;height:340px;right:-170px;top:-130px}
+.auth-visual:after{width:250px;height:250px;right:-120px;top:-80px}
+.auth-brand{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.auth-brand .brand-mark{background:rgba(255,255,255,.12);border-radius:14px;padding:5px}
+.auth-brand .brand-name{color:#fff}
+.auth-brand .brand-tagline{color:#dce8ff}
+.auth-visual-copy{position:relative;z-index:1;margin:50px 0}
+.auth-visual-copy .eyebrow{color:#ffd28b}
+.auth-visual-copy h2{font-size:34px;line-height:1.15;letter-spacing:-1.2px;margin:0 0 15px;color:#fff}
+.auth-visual-copy p{font-size:14px;line-height:1.8;color:#e1ebff;max-width:330px;margin:0}
+.auth-tricolor{display:flex;width:125px;height:5px;border-radius:9px;overflow:hidden;margin-top:25px}
+.auth-tricolor span:nth-child(1){background:#f2a13a;flex:1}.auth-tricolor span:nth-child(2){background:#fff;flex:1}.auth-tricolor span:nth-child(3){background:#26965a;flex:1}
+.auth-visual-foot{font-size:11px;color:#d4e1f8;position:relative;z-index:1}
+.auth-form-side{padding:55px 58px 42px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.auth-close{position:absolute;right:20px;top:18px;border:0;background:#f2f5fa;color:#52627d;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.auth-form-side h2{font-size:31px;letter-spacing:-1px;color:#142f63;margin:0 0 7px}
+.auth-subtitle{font-size:13px;color:#718097;margin:0 0 28px}
+.auth-form{display:grid;gap:15px}
+.auth-field{display:grid;gap:7px}
+.auth-field label{font-size:12px;font-weight:750;color:#344761}
+.auth-field input{width:100%;border:1px solid #dce4ef;border-radius:10px;padding:13px 14px;background:#fbfcff;color:#182d4f;outline:none;transition:.2s}
+.auth-field input:focus{border-color:#3976c8;box-shadow:0 0 0 3px rgba(57,118,200,.12);background:#fff}
+.auth-password-wrap{position:relative}
+.auth-password-wrap input{padding-right:48px}
+.auth-toggle-password{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#65758e;cursor:pointer;font-size:12px;font-weight:700}
+.auth-options{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#61718a}
+.auth-check{display:flex;align-items:center;gap:8px}
+.auth-check input{accent-color:#174a9b;width:15px;height:15px}
+.auth-text-button{border:0;background:none;padding:0;color:#1d57a8;font-weight:750;cursor:pointer;font-size:12px}
+.auth-submit{width:100%;border:0;border-radius:11px;padding:14px;background:linear-gradient(100deg,#174a9b,#2867c7);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 17px rgba(23,74,155,.2);transition:.2s}
+.auth-submit:hover{transform:translateY(-1px);box-shadow:0 11px 22px rgba(23,74,155,.25)}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#98a3b4;font-size:11px;margin:1px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e8edf4;flex:1}
+.auth-google{width:100%;border:1px solid #dce4ef;border-radius:11px;background:#fff;padding:12px;color:#34445f;font-weight:700;cursor:pointer}
+.auth-google:hover{background:#f7faff;border-color:#b8cbe7}
+.auth-switch{text-align:center;color:#718097;font-size:12px;margin:20px 0 0}
+.auth-switch button{border:0;background:none;color:#1d57a8;font-weight:800;cursor:pointer}
+.auth-message{font-size:12px;min-height:17px;margin:0;color:#b33b3b}
+.auth-message.success{color:#21804b}
+.auth-terms{font-size:11px;color:#718097;line-height:1.55}
+.auth-hidden{display:none!important}
+.auth-user-menu{display:flex;align-items:center;gap:9px}
+.auth-logout{border:1px solid #dce4ef;background:white;color:#29466f;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}
+@media(max-width:760px){.auth-modal{padding:12px;align-items:flex-start;overflow:auto}.auth-shell{grid-template-columns:1fr;min-height:0;margin:auto}.auth-visual{padding:20px 24px;min-height:170px}.auth-visual-copy{margin:25px 0 5px}.auth-visual-copy h2{font-size:25px}.auth-visual-copy p,.auth-visual-foot{display:none}.auth-tricolor{margin-top:14px}.auth-form-side{padding:38px 25px 30px}.auth-form-side h2{font-size:27px}.auth-subtitle{margin-bottom:20px}.auth-close{right:13px;top:13px}}
+
+
+
+.ai-launcher{position:fixed;right:24px;bottom:24px;z-index:35;border:0;border-radius:999px;background:linear-gradient(120deg,#174a9b,#2867c7);color:#fff;padding:14px 19px;display:flex;align-items:center;gap:10px;font-weight:800;box-shadow:0 12px 30px rgba(18,54,112,.28);cursor:pointer}
+.ai-launcher .ai-bot-icon{font-size:21px}
+.ai-panel{position:fixed;right:24px;bottom:88px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100vh - 120px));z-index:36;background:#fff;border:1px solid #dce5f2;border-radius:20px;box-shadow:0 22px 65px rgba(11,34,73,.25);display:none;overflow:hidden;flex-direction:column}
+.ai-panel.open{display:flex}
+.ai-header{padding:16px;background:linear-gradient(120deg,#102d63,#2867c7);color:#fff;display:flex;align-items:center;justify-content:space-between}
+.ai-header-title{display:flex;align-items:center;gap:10px}
+.ai-header-title strong{display:block;font-size:14px}
+.ai-header-title small{display:block;color:#dce8ff;font-size:11px;margin-top:2px}
+.ai-header button{border:0;background:rgba(255,255,255,.15);color:white;border-radius:9px;width:32px;height:32px;font-size:19px;cursor:pointer}
+.ai-notice{padding:9px 13px;background:#f3f7fd;color:#5f6f87;font-size:10px;line-height:1.45;border-bottom:1px solid #e7edf5}
+.ai-messages{flex:1;overflow:auto;padding:14px;background:#f8faff;display:flex;flex-direction:column;gap:11px}
+.ai-message{max-width:88%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-message.bot{align-self:flex-start;background:#fff;border:1px solid #e3eaf4;color:#263c5d;border-top-left-radius:4px}
+.ai-message.user{align-self:flex-end;background:#174a9b;color:#fff;border-top-right-radius:4px}
+.ai-message.pending{color:#718097;font-style:italic}
+.ai-composer{padding:11px;border-top:1px solid #e6edf6;background:#fff}
+.ai-tools{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.ai-language{flex:1;min-width:0;border:1px solid #dce4ef;border-radius:8px;padding:7px 8px;font-size:11px;color:#354a69;background:#fff}
+.ai-mic{border:1px solid #dce4ef;background:#f7faff;color:#174a9b;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}
+.ai-mic.listening{background:#fff0f0;border-color:#e9aaaa;color:#b52e2e}
+.ai-input-row{display:flex;gap:7px;align-items:flex-end}
+.ai-input{flex:1;min-width:0;resize:none;max-height:95px;border:1px solid #dce4ef;border-radius:11px;padding:10px 11px;font:inherit;font-size:12px;outline:none}
+.ai-input:focus{border-color:#3976c8;box-shadow:0 0 0 3px rgba(57,118,200,.1)}
+.ai-send{border:0;border-radius:10px;padding:10px 13px;background:#174a9b;color:white;font-weight:800;font-size:12px;cursor:pointer}
+.ai-send:disabled{opacity:.55;cursor:not-allowed}
+.ai-status{min-height:15px;font-size:10px;color:#75839a;padding:6px 2px 0}
+.ai-disclaimer{font-size:9px;color:#8591a3;line-height:1.4;margin-top:5px}
+@media(max-width:600px){.ai-launcher{right:14px;bottom:14px;padding:12px 15px}.ai-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(640px,calc(100vh - 90px))}}
+
+
+.seva-rtl{direction:rtl;text-align:right}
+.seva-rtl .site-header,.seva-rtl .header-actions,.seva-rtl .primary-navigation,.seva-rtl .section-heading,.seva-rtl .filter-row,.seva-rtl .form-row{direction:rtl}
+.seva-rtl .auth-shell,.seva-rtl .ai-panel{direction:rtl}
+.seva-rtl .ai-message.user{align-self:flex-start;border-radius:13px 4px 13px 13px}
+.seva-rtl .ai-message.bot{align-self:flex-end;border-radius:4px 13px 13px 13px}
+.seva-rtl .auth-password-wrap input{padding-left:48px;padding-right:14px}
+.seva-rtl .auth-toggle-password{right:auto;left:10px}
+
+
+.scheme-requirements{margin-top:14px;border-top:1px solid #e7edf6;padding-top:12px}.scheme-requirements summary{cursor:pointer;list-style:none;color:#174a9b;font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}.scheme-requirements summary::-webkit-details-marker{display:none}.scheme-requirements summary:after{content:'+';font-size:19px;line-height:1}.scheme-requirements[open] summary:after{content:'−'}.requirements-content{padding-top:10px}.requirements-content h4{font-size:12px;color:#243d67;margin:12px 0 5px}.requirements-content ul{margin:0;padding-left:19px}.requirements-content li{font-size:12px;line-height:1.55;color:#596a83;margin:4px 0}.requirements-note{font-size:11px!important;line-height:1.5!important;color:#7a5a23!important;background:#fff8e9;border-left:3px solid #e6ad4d;padding:9px 10px;border-radius:5px;margin:12px 0 0!important;min-height:0!important}
+
+/* OCR application demo */
+.ocr-section{background:#f5f8fd;padding:56px max(5%,calc((100% - 1180px)/2));}
+.ocr-wrap{max-width:1180px;margin:auto}.ocr-intro{max-width:760px;color:#60718a;line-height:1.65}
+.ocr-demo-label{display:inline-flex;align-items:center;gap:7px;background:#fff4df;color:#8a5a10;border:1px solid #f1d9a9;padding:6px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.ocr-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.ocr-step{background:#fff;border:1px solid #dce5f1;border-radius:13px;padding:15px;display:flex;align-items:center;gap:11px;color:#6c7d94;font-size:13px;font-weight:750}
+.ocr-step .step-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#edf2f8;color:#536984;flex-shrink:0}
+.ocr-step.active{border-color:#2862ad;box-shadow:0 0 0 2px #2862ad14;color:#174a91}.ocr-step.active .step-num,.ocr-step.done .step-num{background:#2862ad;color:#fff}.ocr-step.done{color:#278451;border-color:#b9dfca}.ocr-step.done .step-num{background:#278451}
+.ocr-panel{background:#fff;border:1px solid #e0e8f2;border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px #243d670b}
+.ocr-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.ocr-field{display:flex;flex-direction:column;gap:7px;margin:0 0 16px}.ocr-field label{font-size:13px;font-weight:750;color:#304766}.ocr-field select,.ocr-field input{width:100%;padding:12px;border:1px solid #d8e1ed;border-radius:9px;background:#fff;color:#243d67;font:inherit}.ocr-doc-list{display:grid;gap:9px;margin:12px 0}.ocr-doc{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #e3eaf3;border-radius:9px;font-size:13px;color:#465b78}.ocr-doc input{accent-color:#2862ad}.ocr-upload{border:1.5px dashed #9eb4d1;background:#f8fbff;border-radius:12px;padding:18px;text-align:center}.ocr-upload input{max-width:100%;font-size:12px}.ocr-file-list{font-size:12px;color:#526782;margin-top:9px;line-height:1.7}.ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.ocr-btn{border:0;border-radius:9px;padding:11px 17px;background:#245da8;color:#fff;font-weight:750;cursor:pointer}.ocr-btn.secondary{background:#edf3fa;color:#24518b}.ocr-btn:disabled{opacity:.45;cursor:not-allowed}.ocr-hint{font-size:12px;color:#77879c;line-height:1.55}.ocr-alert{background:#fff8e9;border-left:3px solid #e2a43c;padding:11px 13px;border-radius:7px;color:#76551e;font-size:12px;line-height:1.55;margin:14px 0}.ocr-status-box{border:1px solid #e1e9f3;border-radius:12px;padding:17px;margin-top:16px}.ocr-progress-track{height:9px;border-radius:20px;background:#e9eef5;overflow:hidden;margin:12px 0}.ocr-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2862ad,#36a16a);transition:width .3s}.ocr-result{background:#effaf3;border:1px solid #ccebd7;border-radius:12px;padding:18px;margin-top:15px}.ocr-ref{font-size:21px;letter-spacing:.04em;font-weight:850;color:#17633b;overflow-wrap:anywhere}.ocr-hidden{display:none!important}.ocr-checks{padding-left:20px;color:#4b607b;font-size:13px;line-height:1.8}.ocr-tracking-result{margin-top:12px;padding:13px;border-radius:10px;background:#f2f7fd;color:#344f70;font-size:13px;line-height:1.7}
+@media(max-width:720px){.ocr-grid{grid-template-columns:1fr}.ocr-steps{gap:6px}.ocr-step{padding:10px 7px;gap:6px;font-size:11px;flex-direction:column;text-align:center}.ocr-step .step-num{width:25px;height:25px}.ocr-section{padding:38px 5%}}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="SEVA 2.0 home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M31 55C18 46 9 35 11 20c8 1 15 7 19 16 1-12 8-23 21-29 3 18-4 34-20 48Z" fill="#278C59"/><path d="M29 54C17 44 10 33 11 20c9 1 16 8 20 17 1-10 6-18 14-24-1 18-5 31-16 41Z" fill="#F1A23B"/><circle cx="22" cy="11" r="7" fill="#E99A35"/><path d="M32 55c-2-13 2-26 16-38" stroke="#1C5EAD" stroke-width="5" stroke-linecap="round"/></svg>
+    </span>
+    <span><span class="brand-name">SEVA 2.0</span><span class="brand-tagline">Serve · Empower · Unite</span></span>
+  </a>
+  <nav class="primary-navigation" aria-label="Main navigation">
+    <a class="active" href="#home">Home</a>
+    <a href="#quick-services">Services</a>
+    <a href="#schemes">Schemes</a>
+    <a href="#ocr-application">Apply with OCR</a>
+    <a href="#application-status">Track Application</a>
+    <a href="#help">Help</a>
+  </nav>
+  <div class="header-actions"><label class="language-control" for="site-language">◎ <span class="language-label">Language</span><select class="language" id="site-language" aria-label="Select website language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option><option value="mr">मराठी</option><option value="or">ଓଡ଼ିଆ</option><option value="bn">বাংলা</option><option value="gu">ગુજરાતી</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option><option value="ur">اردو</option></select></label><div class="auth-trigger"><button class="login-btn" id="auth-open-login" type="button">Login / Register</button><div class="auth-user" id="auth-user"><span class="auth-avatar" id="auth-avatar">U</span><span id="auth-user-name">User</span><button class="auth-logout" id="auth-logout" type="button">Logout</button></div></div></div>
+</header>
+<main id="main-content">
+  <section class="hero-section" id="home">
+    <svg class="tricolor" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 30 Q150 100 320 0" stroke="#E89A37" stroke-width="24" fill="none"/><path d="M0 76 Q150 146 320 46" stroke="#fff" stroke-width="24" fill="none"/><path d="M0 122 Q150 192 320 92" stroke="#238B58" stroke-width="24" fill="none"/></svg>
+    <svg class="hero-building" viewBox="0 0 620 330" aria-hidden="true">
+      <defs><linearGradient id="skybuilding" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs>
+      <path d="M20 290h580" stroke="#8ba9ce" stroke-width="5"/>
+      <path d="M85 150h435v140H85z" fill="#f8fbff" stroke="#9db2cf" stroke-width="3"/>
+      <path d="M65 150 300 83l240 67Z" fill="#e8f0fa" stroke="#9db2cf" stroke-width="3"/>
+      <path d="M245 84q55-92 110 0Z" fill="#dce8f7" stroke="#8ea6c6" stroke-width="3"/>
+      <path d="M285 84V42h30v42" fill="#edf4fc" stroke="#8ea6c6" stroke-width="3"/>
+      <path d="M300 42V18" stroke="#6f8caf" stroke-width="3"/>
+      <path d="M110 166v112M155 166v112M200 166v112M245 166v112M355 166v112M400 166v112M445 166v112M490 166v112" stroke="#a8bad1" stroke-width="13"/>
+      <path d="M92 290h420" stroke="#7f9abb" stroke-width="8"/>
+      <path d="M30 290q25-40 55 0m445 0q25-45 65 0" fill="#6d9a74" opacity=".75"/>
+      <path d="M0 306h620" stroke="#b5c8e0" stroke-width="12"/>
+      <g fill="#6c9d79"><circle cx="58" cy="260" r="24"/><circle cx="540" cy="260" r="30"/><circle cx="575" cy="267" r="22"/><circle cx="90" cy="270" r="17"/></g>
+    </svg>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Your trusted digital public service platform</p>
+        <h1>Government Services,<br>Made Simpler.</h1>
+        <p class="intro">Your one-stop platform for schemes, applications and grievance redressal.</p>
+      </div>
+    </div>
+  </section>
+  <section class="location-strip" aria-labelledby="state-heading">
+    <h2 class="section-title" id="state-heading">Select Your State</h2>
+    <div class="state-grid">
+      <button class="state-card" type="button" data-state="Chhattisgarh"><span class="state-symbol" style="color:#2861ad">◆</span>Chhattisgarh</button>
+      <button class="state-card" type="button" data-state="Maharashtra"><span class="state-symbol" style="color:#e49a3a">◆</span>Maharashtra</button>
+      <button class="state-card" type="button" data-state="Odisha"><span class="state-symbol" style="color:#278e59">◆</span>Odisha</button>
+      <button class="state-card" type="button" data-state="Madhya Pradesh"><span class="state-symbol" style="color:#7895df">◆</span>Madhya Pradesh</button>
+    </div>
+    <p class="feedback" id="state-feedback" aria-live="polite"></p>
+  </section>
+  <section class="quick-section" id="quick-services" aria-labelledby="quick-heading">
+    <h2 class="section-title" id="quick-heading">Quick Services</h2>
+    <div class="quick-grid">
+      <button class="quick-card" type="button" data-category="education"><span class="quick-icon">🎓</span>Education</button>
+      <button class="quick-card" type="button" data-category="agriculture"><span class="quick-icon">🌱</span>Agriculture</button>
+      <button class="quick-card" type="button" data-category="health"><span class="quick-icon">✚</span>Health</button>
+      <button class="quick-card" type="button" data-category="housing"><span class="quick-icon">⌂</span>Housing</button>
+      <button class="quick-card" type="button" data-category="employment"><span class="quick-icon">▣</span>Employment</button>
+      <button class="quick-card" type="button" data-category="social-welfare"><span class="quick-icon">♟</span>Social Welfare</button>
+    </div>
+  </section>
+  
+<section class="content-section" id="schemes" aria-labelledby="schemes-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SEVA · Government Schemes</p>
+      <h2 id="schemes-title">Explore Government Schemes</h2>
+      <p>Find scheme names, full forms and simple one-line descriptions.</p>
+    </div>
+  </div>
+  <div class="filter-row">
+    <label for="scheme-category">Choose a category</label>
+    <select id="scheme-category">
+      <option value="">All categories</option>
+      <option value="agriculture">Agriculture</option>
+      <option value="education">Education</option>
+      <option value="employment">Employment</option>
+      <option value="health">Health</option>
+      <option value="housing">Housing</option>
+      <option value="social-welfare">Social Welfare</option>
+    </select>
+    <label for="scheme-search">Search schemes</label>
+    <input id="scheme-search" type="search" placeholder="Search by scheme name or full form" style="border:1px solid #dce4ef;background:white;border-radius:10px;padding:11px 13px;min-width:230px;flex:1">
+  </div>
+  <div class="service-list" id="scheme-list" aria-live="polite">
+    <article class="service-card scheme-card" data-category="agriculture"><div class="card-top"><span class="service-icon">🌾</span><span class="service-tag">Agriculture</span></div><h3>PM-KISAN</h3><p><strong>Full Form:</strong> Pradhan Mantri Kisan Samman Nidhi</p><p><strong>Description:</strong> Provides financial assistance to eligible farmer families.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Applicant should be a landholding farmer family with cultivable land recorded in land records.</li><li>No male/female restriction; benefit is registered in the eligible landholding farmer family.</li><li>Institutional landholders and specified higher-income / government-service / professional categories are excluded under scheme rules.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar or other permitted identity proof</li><li>Land ownership / Record of Rights (RoR) or land record</li><li>Bank passbook or account details for DBT</li><li>Mobile number; e-KYC as required</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="agriculture"><div class="card-top"><span class="service-icon">🌱</span><span class="service-tag">Agriculture</span></div><h3>PMFBY</h3><p><strong>Full Form:</strong> Pradhan Mantri Fasal Bima Yojana</p><p><strong>Description:</strong> Provides crop insurance protection against specified crop losses.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Farmer cultivating an insured notified crop in an area notified for that season.</li><li>Both owner cultivators and eligible tenant/sharecropper farmers may apply with valid proof of cultivation.</li><li>No general male/female restriction. Apply within the notified season deadline.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar / identity proof</li><li>Land record or valid proof of cultivation / tenancy</li><li>Bank account details</li><li>Sowing declaration and crop / survey details</li><li>Loan details if applying through a lending institution</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="agriculture"><div class="card-top"><span class="service-icon">💳</span><span class="service-tag">Agriculture</span></div><h3>KCC</h3><p><strong>Full Form:</strong> Kisan Credit Card</p><p><strong>Description:</strong> Provides farmers with access to credit for agricultural needs.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Farmers, tenant farmers, oral lessees, sharecroppers and eligible farmer groups may qualify.</li><li>Used for crop cultivation, allied activities and eligible agriculture needs.</li><li>No general male/female restriction; bank assesses repayment and credit eligibility.</li></ul><h4>Indicative documents</h4><ul><li>Identity and address proof</li><li>Land records or cultivation / tenancy proof</li><li>Photograph</li><li>Bank application form and crop / activity details</li><li>For allied activities: details of the activity and related assets, if requested</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+
+    <article class="service-card scheme-card" data-category="education"><div class="card-top"><span class="service-icon">🏫</span><span class="service-tag">Education</span></div><h3>PM SHRI Schools</h3><p><strong>Full Form:</strong> PM Schools for Rising India</p><p><strong>Description:</strong> Develops selected schools as model institutions offering quality education.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Admission is for children meeting the age, class and admission rules of the selected PM SHRI school.</li><li>There is no single national under-18 cut-off for all classes; age criteria depend on entry class and applicable state / school rules.</li><li>No general gender restriction.</li></ul><h4>Indicative documents</h4><ul><li>Child’s birth certificate / age proof</li><li>Previous class report card or transfer certificate, where applicable</li><li>Parent / guardian identity and address proof</li><li>Recent photograph</li><li>Category / disability certificate only if applicable under admission rules</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="education"><div class="card-top"><span class="service-icon">👧</span><span class="service-tag">Education</span></div><h3>BBBP</h3><p><strong>Full Form:</strong> Beti Bachao Beti Padhao</p><p><strong>Description:</strong> Promotes the protection, education and empowerment of the girl child.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>This is a campaign / multi-sector programme to improve the survival, protection and education of the girl child, not a universal individual cash-benefit application.</li><li>Focuses on girls and communities; activities are delivered through designated district and government channels.</li><li>Do not assume a standard age limit or personal application entitlement.</li></ul><h4>Indicative documents</h4><ul><li>Usually no personal document set for general campaign participation.</li><li>For a linked education, health or welfare benefit, check that specific scheme’s application and documents.</li><li>For local programme activities, the district office may request basic school / beneficiary details.</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="education"><div class="card-top"><span class="service-icon">🥗</span><span class="service-tag">Education</span></div><h3>PM POSHAN</h3><p><strong>Full Form:</strong> Pradhan Mantri Poshan Shakti Nirman</p><p><strong>Description:</strong> Supports children's nutrition through meals in eligible schools.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Children enrolled in eligible Government and Government-aided schools / specified institutions covered by the scheme.</li><li>Main school coverage includes Bal Vatika and Classes I–VIII, as per scheme guidelines.</li><li>Meals are provided through the school; it is not a general individual cash scholarship.</li><li>No gender restriction.</li></ul><h4>Indicative documents</h4><ul><li>School admission / enrolment record</li><li>Student name and class in school register</li><li>Attendance / school records as maintained by the institution</li><li>No separate Aadhaar or income certificate is generally required just to receive the school meal</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="education"><div class="card-top"><span class="service-icon">🎓</span><span class="service-tag">Education</span></div><h3>NSP</h3><p><strong>Full Form:</strong> National Scholarship Portal</p><p><strong>Description:</strong> Provides a single online platform for government scholarship services.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Eligibility depends on the specific scholarship selected: class / course, marks, family income, category, domicile and institution rules.</li><li>Some scholarships are for school students under 18; others cover college or professional courses and may include older applicants.</li><li>Gender rules differ: some scholarships are open to all, while certain schemes are specifically for girls or other groups.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar or other accepted identity proof</li><li>Previous examination marksheet</li><li>Current admission / bonafide certificate and fee receipt</li><li>Income certificate</li><li>Domicile certificate</li><li>Caste / minority / disability certificate, if applicable</li><li>Bank account details in the student’s name, as required by the scholarship</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+
+    <article class="service-card scheme-card" data-category="employment"><div class="card-top"><span class="service-icon">🧑‍🏭</span><span class="service-tag">Employment</span></div><h3>PMKVY</h3><p><strong>Full Form:</strong> Pradhan Mantri Kaushal Vikas Yojana</p><p><strong>Description:</strong> Supports skill development and vocational training for individuals.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Indian youth seeking approved skill training / certification; age and education criteria depend on the course and PMKVY component.</li><li>Many training programmes target school/college dropouts or unemployed youth, but there is no single age rule for every course.</li><li>No general male/female restriction; some batches may be targeted to specific groups.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar / accepted identity proof</li><li>Age proof</li><li>Educational qualification / marksheet, if required for the course</li><li>Address proof and mobile number</li><li>Bank details if a benefit or reimbursement is part of the applicable component</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="employment"><div class="card-top"><span class="service-icon">🛠️</span><span class="service-tag">Employment</span></div><h3>MGNREGA</h3><p><strong>Full Form:</strong> Mahatma Gandhi National Rural Employment Guarantee Act</p><p><strong>Description:</strong> Provides a legal guarantee of wage employment to eligible rural households.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Adult members (18 years or older) of a rural household willing to do unskilled manual work.</li><li>Applicants may be male or female; each eligible adult can seek work through the household job card.</li><li>The household must ordinarily reside in a rural area.</li></ul><h4>Indicative documents</h4><ul><li>Job card application with household member details</li><li>Names and age proof of adult household members</li><li>Address / residence details for the rural household</li><li>Photographs of household members, as requested by the Gram Panchayat</li><li>Bank or post-office account details for wage payments</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="employment"><div class="card-top"><span class="service-icon">🏪</span><span class="service-tag">Employment</span></div><h3>PMEGP</h3><p><strong>Full Form:</strong> Prime Minister's Employment Generation Programme</p><p><strong>Description:</strong> Encourages self-employment by supporting the setup of new enterprises.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Individual applicant must generally be at least 18 years old.</li><li>For projects above the specified cost threshold, minimum education qualification (often Class VIII pass) applies under programme guidelines.</li><li>New viable micro-enterprises are supported; existing units and units that already availed specified subsidy support are generally not eligible.</li><li>Individuals of any gender can apply; special categories may receive different contribution / subsidy rates.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar / identity and address proof</li><li>PAN card</li><li>Project report / business plan</li><li>Educational qualification proof, where applicable</li><li>Category certificate for special category applicants, if claimed</li><li>Rural area certificate, if applicable</li><li>Bank details and quotations / project cost documents</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+
+    <article class="service-card scheme-card" data-category="health"><div class="card-top"><span class="service-icon">🏥</span><span class="service-tag">Health</span></div><h3>PM-JAY</h3><p><strong>Full Form:</strong> Pradhan Mantri Jan Arogya Yojana</p><p><strong>Description:</strong> Provides health cover for eligible families and senior citizens.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Eligibility is based on the government’s beneficiary database and applicable state / scheme rules; it is not an open income-only application.</li><li>Eligible families can verify their name through the official beneficiary system.</li><li>Coverage includes eligible family members; senior-citizen expansion rules may apply as notified.</li><li>No general male/female restriction.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar or another accepted government ID</li><li>Ration card / family ID or other family linkage document</li><li>Mobile number for verification</li><li>Any additional state-specific identity / beneficiary proof requested at verification</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="health"><div class="card-top"><span class="service-icon">🩺</span><span class="service-tag">Health</span></div><h3>Ayushman Arogya Mandir</h3><p><strong>Full Form:</strong> Ayushman Arogya Mandir</p><p><strong>Description:</strong> Delivers accessible primary healthcare and essential health services.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Primary healthcare services are intended for the community; people can visit the centre for available services.</li><li>No general age or gender restriction for routine primary care; particular services may have their own criteria.</li><li>This is a health facility/service platform, not a single cash-benefit application.</li></ul><h4>Indicative documents</h4><ul><li>Usually no special document is needed for basic consultation.</li><li>For continuity of care: any existing medical records / prescriptions</li><li>For a specific linked benefit: accepted identity / eligibility documents as that benefit requires</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="health"><div class="card-top"><span class="service-icon">💊</span><span class="service-tag">Health</span></div><h3>PMBJP</h3><p><strong>Full Form:</strong> Pradhan Mantri Bhartiya Janaushadhi Pariyojana</p><p><strong>Description:</strong> Makes quality generic medicines available to citizens at affordable prices.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Citizens can purchase medicines available at a Pradhan Mantri Bhartiya Janaushadhi Kendra.</li><li>No general age, gender, income or category restriction for purchasing available medicines.</li><li>A valid prescription is needed for prescription-only medicines.</li></ul><h4>Indicative documents</h4><ul><li>Prescription from a registered medical practitioner for prescription medicines</li><li>Patient identity details only if required for a particular transaction / record</li><li>No income or caste certificate is generally required to buy medicines</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="health"><div class="card-top"><span class="service-icon">🧒</span><span class="service-tag">Health</span></div><h3>RBSK</h3><p><strong>Full Form:</strong> Rashtriya Bal Swasthya Karyakram</p><p><strong>Description:</strong> Supports early health screening and intervention for children.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Children from birth to 18 years are covered for screening under the programme.</li><li>Includes newborns, young children and school-age children in covered settings.</li><li>No gender restriction.</li></ul><h4>Indicative documents</h4><ul><li>For school screening: school enrolment / class details, if available</li><li>For newborn / infant screening: birth and discharge records, if available</li><li>Parent / guardian contact details</li><li>Existing medical records / prescriptions, if any</li><li>No separate income certificate is generally required</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+
+    <article class="service-card scheme-card" data-category="housing"><div class="card-top"><span class="service-icon">🚰</span><span class="service-tag">Housing</span></div><h3>Jal Jeevan Mission</h3><p><strong>Full Form:</strong> Jal Jeevan Mission</p><p><strong>Description:</strong> Aims to provide functional household tap water connections in rural areas.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>The programme focuses on rural households and village-level provision of functional household tap connections.</li><li>Household coverage and connection status are handled through the local Gram Panchayat / Village Water and Sanitation Committee.</li><li>No general male/female or individual age criterion.</li></ul><h4>Indicative documents</h4><ul><li>Household address and village details</li><li>Existing water connection / consumer details, if any</li><li>Applicant / household contact details</li><li>Local household or property verification documents if requested by the Gram Panchayat</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="housing"><div class="card-top"><span class="service-icon">🏙️</span><span class="service-tag">Housing</span></div><h3>PMAY-U</h3><p><strong>Full Form:</strong> Pradhan Mantri Awas Yojana – Urban</p><p><strong>Description:</strong> Supports eligible urban families in accessing affordable housing.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Urban household must meet the applicable income-group and component criteria.</li><li>Applicant / family should not own a pucca house anywhere in India, subject to scheme rules and exceptions.</li><li>Female ownership / co-ownership is required or prioritised in specified components, with defined exceptions.</li><li>Income limits and eligibility depend on the current PMAY-U component and guidelines.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar / identity proof of applicant and family members</li><li>Income proof / self-declaration as permitted</li><li>Address / residence proof</li><li>Bank account details</li><li>Land / property documents or allotment details, if applicable</li><li>Caste / disability / other category proof only if claiming a relevant provision</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="housing"><div class="card-top"><span class="service-icon">🏡</span><span class="service-tag">Housing</span></div><h3>PMAY-G</h3><p><strong>Full Form:</strong> Pradhan Mantri Awas Yojana – Gramin</p><p><strong>Description:</strong> Supports eligible rural families in obtaining permanent houses.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Rural household must be identified as eligible through the prescribed deprivation / housing list and verification process.</li><li>Priority is based on housing deprivation and scheme exclusion criteria, not simply on an open application.</li><li>No general male/female restriction; women’s ownership / joint ownership is encouraged as per guidelines.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar / accepted identity proof</li><li>Job card details, where available</li><li>Bank account details</li><li>Land / house-site details, if applicable</li><li>Household and social category details for verification</li><li>Consent / verification documents required by Gram Sabha or block officials</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+
+    <article class="service-card scheme-card" data-category="social-welfare"><div class="card-top"><span class="service-icon">🔥</span><span class="service-tag">Social Welfare</span></div><h3>PMUY</h3><p><strong>Full Form:</strong> Pradhan Mantri Ujjwala Yojana</p><p><strong>Description:</strong> Provides LPG connections to eligible women from poor households.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Applicant must be an adult woman (18 years or above).</li><li>Applicant should belong to an eligible poor household and no LPG connection should already exist in the household under scheme rules.</li><li>Applicant must meet the current PMUY eligibility category / declaration requirements.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar of applicant and adult family members, as required</li><li>Ration card or other family composition document</li><li>Address proof, where applicable</li><li>Bank account details in applicant’s name</li><li>Deprivation / category declaration or supporting document, as applicable</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="social-welfare"><div class="card-top"><span class="service-icon">🏦</span><span class="service-tag">Social Welfare</span></div><h3>PMJDY</h3><p><strong>Full Form:</strong> Pradhan Mantri Jan-Dhan Yojana</p><p><strong>Description:</strong> Promotes financial inclusion through access to basic bank accounts.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Any Indian citizen can open an eligible basic savings bank deposit account, subject to bank KYC rules.</li><li>Minors may open an account through a parent / guardian; independent operation depends on bank rules and age.</li><li>No gender or income restriction for opening a basic account.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar or other officially valid KYC document</li><li>PAN or Form 60, as applicable</li><li>Recent photograph, if required</li><li>For a minor: date-of-birth proof and parent / guardian KYC</li><li>Address details / officially valid document</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+    <article class="service-card scheme-card" data-category="social-welfare"><div class="card-top"><span class="service-icon">🤝</span><span class="service-tag">Social Welfare</span></div><h3>NSAP</h3><p><strong>Full Form:</strong> National Social Assistance Programme</p><p><strong>Description:</strong> Provides social assistance to eligible elderly people, widows and persons with disabilities.</p><details class="scheme-requirements"><summary>Required Documents &amp; Eligibility</summary><div class="requirements-content"><h4>Who can apply / benefit?</h4><ul><li>Eligibility depends on the specific pension / assistance component and current state implementation rules.</li><li>Old-age pension generally applies to eligible older persons (central scheme age threshold commonly 60+).</li><li>Widow pension is for eligible widowed women; disability pension is for eligible persons with severe / specified disabilities.</li><li>Income / poverty status and other exclusion criteria apply; state top-ups may differ.</li></ul><h4>Indicative documents</h4><ul><li>Aadhaar or accepted identity proof</li><li>Age proof for old-age pension</li><li>Death certificate of spouse for widow pension</li><li>Disability certificate / UDID where applicable</li><li>BPL / income / household eligibility proof as required</li><li>Bank or post-office account details</li><li>Residence / domicile proof</li></ul><p class="requirements-note">This is a sample guidance checklist, not an official approval list. Exact eligibility and documents can change by scheme component, state and application year. Verify with the official department / portal before applying. Do not upload or share Aadhaar, bank details or certificates on this demo website.</p></div></details></article>
+  </div>
+  <p class="feedback" id="scheme-feedback" aria-live="polite"></p>
+</section>
+
+
+<section class="ocr-section" id="ocr-application" aria-labelledby="ocr-heading">
+ <div class="ocr-wrap">
+  <span class="ocr-demo-label">✦ INTERACTIVE DEMO · SAMPLE DATA ONLY</span>
+  <p class="eyebrow" style="margin-top:16px">SEVA · Smart document checking</p>
+  <h2 class="section-title" id="ocr-heading">OCR Scheme Application</h2>
+  <p class="ocr-intro">Choose a scheme, add sample documents and run the simulated verification. This demo imitates document reading and eligibility checks; it does not upload files to a server or submit a real government application.</p>
+  <div class="ocr-steps" aria-label="Application stages">
+   <div class="ocr-step active" id="ocr-step-1"><span class="step-num">1</span><span>Upload Details</span></div>
+   <div class="ocr-step" id="ocr-step-2"><span class="step-num">2</span><span>In Progress</span></div>
+   <div class="ocr-step" id="ocr-step-3"><span class="step-num">3</span><span>Verified</span></div>
+  </div>
+  <div class="ocr-panel" id="ocr-upload-stage">
+   <h3 style="margin:0 0 6px;color:#233e65">1. Upload Details</h3><p class="ocr-hint">Select a scheme to view its sample document checklist. Required documents are based on the scheme guidance already shown above.</p>
+   <div class="ocr-grid">
+    <div>
+     <div class="ocr-field"><label for="ocr-scheme">Select government scheme</label><select id="ocr-scheme"><option value="">Choose a scheme</option></select></div>
+     <div class="ocr-field"><label for="ocr-applicant-name">Applicant name (demo)</label><input id="ocr-applicant-name" type="text" placeholder="e.g. Demo Applicant"></div>
+     <div class="ocr-field"><label for="ocr-applicant-age">Age (years)</label><input id="ocr-applicant-age" type="number" min="1" max="120" placeholder="Enter sample age"></div>
+     <div class="ocr-field"><label for="ocr-gender">Gender (if relevant to scheme)</label><select id="ocr-gender"><option value="">Prefer not to specify</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+     <div class="ocr-field"><label for="ocr-income">Annual household income (₹, demo)</label><input id="ocr-income" type="number" min="0" placeholder="Optional sample amount"></div>
+    </div>
+    <div>
+     <strong style="font-size:13px;color:#304766">Required documents for this scheme</strong>
+     <div class="ocr-doc-list" id="ocr-doc-checklist"><p class="ocr-hint">Choose a scheme to load its checklist.</p></div>
+     <div class="ocr-upload"><div style="font-size:26px">⇧</div><strong style="font-size:13px;color:#304766">Add sample document files</strong><p class="ocr-hint">Select one or multiple PDF, JPG or PNG files. Files stay in this browser demo only.</p><input id="ocr-files" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple><div class="ocr-file-list" id="ocr-file-list">No files selected.</div></div>
+    </div>
+   </div>
+   <div class="ocr-alert">Privacy notice: use dummy/sample files only. Do not upload real Aadhaar, bank statements, income certificates or other personal documents. This prototype does not perform real OCR.</div>
+   <div class="ocr-actions"><button class="ocr-btn" type="button" id="ocr-start" disabled>Start Demo Verification →</button><button class="ocr-btn secondary" type="button" id="ocr-reset">Reset</button></div>
+   <p class="ocr-hint" id="ocr-upload-feedback" role="status" aria-live="polite">Choose a scheme and upload at least one sample file to continue.</p>
+  </div>
+  <div class="ocr-panel ocr-hidden" id="ocr-progress-stage">
+   <h3 style="margin:0 0 6px;color:#233e65">2. Verification in Progress</h3><p class="ocr-hint">The demo is simulating document classification, text extraction and scheme-rule checks.</p>
+   <div class="ocr-status-box"><strong id="ocr-progress-title">Preparing sample verification…</strong><div class="ocr-progress-track"><div class="ocr-progress-fill" id="ocr-progress-fill"></div></div><ul class="ocr-checks" id="ocr-progress-list"><li>Documents queued for demo processing</li></ul><p class="ocr-hint" id="ocr-progress-note">No real document is being processed.</p></div>
+   <div class="ocr-actions"><button class="ocr-btn" type="button" id="ocr-complete">Complete Demo Verification</button><button class="ocr-btn secondary" type="button" id="ocr-back">Back to Upload</button></div>
+  </div>
+  <div class="ocr-panel ocr-hidden" id="ocr-verified-stage">
+   <h3 style="margin:0 0 6px;color:#17633b">3. Verified · Demo Complete</h3><p class="ocr-hint">The sample workflow has completed. This is a simulated verification result, not government approval or confirmation of real eligibility.</p>
+   <div class="ocr-result"><div style="font-size:12px;font-weight:800;color:#26794b;text-transform:uppercase">One-time demo application reference</div><div class="ocr-ref" id="ocr-reference">SEVA-DEMO-000000</div><p class="ocr-hint" style="color:#426c55">Save this reference to test the Track Your Application section below.</p></div>
+   <ul class="ocr-checks" id="ocr-final-checks"></ul>
+   <div class="ocr-actions"><button class="ocr-btn" type="button" id="ocr-track-now">Track this application ↓</button><button class="ocr-btn secondary" type="button" id="ocr-new-application">Start another demo</button></div>
+  </div>
+ </div>
+</section>
+
+  <section class="info-grid">
+    
+    <div class="info-panel" id="application-status"><p class="eyebrow">Stay updated</p><h2>Track Your Application</h2><p>Enter the one-time reference number generated by OCR Demo to view its linked sample status.</p><form id="tracking-form" class="form-row"><input id="application-number" type="text" placeholder="Application reference number" required><button class="primary-btn" type="submit">Track</button></form><p class="status-note" id="tracking-feedback" role="status" aria-live="polite">Keep your application reference number handy.</p></div>
+  </section>
+  <section class="content-section" id="help" style="padding-top:0">
+    <div class="info-panel"><p class="eyebrow">We are here to help</p><h2>Help & Support</h2><p>Need assistance navigating the sample portal? Contact the SEVA support team for guidance.</p><a class="help-link" href="mailto:support@seva.example">Contact support →</a></div>
+  </section>
+</main>
+
+<button class="ai-launcher" id="ai-launcher" type="button" aria-expanded="false" aria-controls="ai-panel">
+  <span class="ai-bot-icon" aria-hidden="true">✦</span><span>Ask SEVA AI</span>
+</button>
+<section class="ai-panel" id="ai-panel" aria-label="SEVA AI assistant">
+  <header class="ai-header">
+    <div class="ai-header-title"><span style="font-size:25px">✦</span><div><strong>SEVA AI Assistant</strong><small>Government schemes · Multilingual help</small></div></div>
+    <button id="ai-close" type="button" aria-label="Close assistant">×</button>
+  </header>
+  <div class="ai-notice">Ask in your own words. Do not share Aadhaar, bank details, passwords or other sensitive personal information.</div>
+  <div class="ai-messages" id="ai-messages" aria-live="polite">
+    <div class="ai-message bot">Namaste! I’m the SEVA AI Assistant. You can ask about the 20 sample government schemes in English, Hindi or another supported language.</div>
+  </div>
+  <div class="ai-composer">
+    <div class="ai-tools">
+      <select class="ai-language" id="ai-language" aria-label="Speech recognition language">
+        <option value="en-IN">Speech language: English (India)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="bn-IN">Bengali</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="te-IN">Telugu</option>
+        <option value="mr-IN">Marathi</option>
+        <option value="gu-IN">Gujarati</option>
+        <option value="kn-IN">Kannada</option>
+        <option value="ml-IN">Malayalam</option>
+        <option value="pa-IN">Punjabi</option>
+        <option value="or-IN">Odia</option>
+        <option value="ur-IN">Urdu</option>
+      </select>
+      <button class="ai-mic" id="ai-mic" type="button" title="Convert speech to text">🎙 Speak</button>
+    </div>
+    <form class="ai-input-row" id="ai-chat-form">
+      <textarea class="ai-input" id="ai-input" rows="1" maxlength="1200" placeholder="Ask about a scheme..." aria-label="Your question"></textarea>
+      <button class="ai-send" id="ai-send" type="submit">Send</button>
+    </form>
+    <div class="ai-status" id="ai-status" role="status"></div>
+    <div class="ai-disclaimer">AI-generated guidance may be incomplete. Confirm eligibility and application details with the relevant official government department.</div>
+  </div>
+</section>
+
+
+<div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="auth-shell">
+    <aside class="auth-visual">
+      <a class="auth-brand" href="#home" aria-label="SEVA 2.0">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M31 55C18 46 9 35 11 20c8 1 15 7 19 16 1-12 8-23 21-29 3 18-4 34-20 48Z" fill="#278C59"/><path d="M29 54C17 44 10 33 11 20c9 1 16 8 20 17 1-10 6-18 14-24-1 18-5 31-16 41Z" fill="#F1A23B"/><circle cx="22" cy="11" r="7" fill="#E99A35"/><path d="M32 55c-2-13 2-26 16-38" stroke="#1C5EAD" stroke-width="5" stroke-linecap="round"/></svg></span>
+        <span><span class="brand-name">SEVA 2.0</span><span class="brand-tagline">Serve · Empower · Unite</span></span>
+      </a>
+      <div class="auth-visual-copy">
+        <p class="eyebrow">Secure access to public services</p>
+        <h2 id="auth-visual-title">One account.<br>Many services.</h2>
+        <p>Sign in or create your SEVA account to keep your public service journey organised in one place.</p>
+        <div class="auth-tricolor"><span></span><span></span><span></span></div>
+      </div>
+      <div class="auth-visual-foot">SEVA 2.0 · Serve · Empower · Unite</div>
+    </aside>
+    <section class="auth-form-side">
+      <button class="auth-close" id="auth-close" type="button" aria-label="Close">×</button>
+      <div id="auth-login-panel">
+        <h2 id="auth-title">Welcome back</h2>
+        <p class="auth-subtitle">Please enter your details to continue.</p>
+        <form class="auth-form" id="login-form">
+          <div class="auth-field"><label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
+          <div class="auth-field"><label for="login-password">Password</label><div class="auth-password-wrap"><input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8"><button class="auth-toggle-password" type="button" data-target="login-password">Show</button></div></div>
+          <div class="auth-options"><label class="auth-check"><input type="checkbox" id="login-remember"> Remember me</label><button class="auth-text-button" type="button" id="auth-forgot">Forgot password?</button></div>
+          <p class="auth-message" id="login-message" role="status"></p>
+          <button class="auth-submit" type="submit">Sign in</button>
+          <div class="auth-divider">or continue with</div>
+          <button class="auth-google" id="auth-google" type="button">G&nbsp; Sign in with Google</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <button type="button" id="auth-show-register">Create account</button></p>
+      </div>
+      <div id="auth-register-panel" class="auth-hidden">
+        <h2 id="register-title">Create account</h2>
+        <p class="auth-subtitle">Sign up to access your SEVA account.</p>
+        <form class="auth-form" id="register-form">
+          <div class="auth-field"><label for="register-name">Full name</label><input id="register-name" type="text" autocomplete="name" placeholder="Enter your full name" required minlength="2"></div>
+          <div class="auth-field"><label for="register-email">Email address</label><input id="register-email" type="email" autocomplete="email" placeholder="Enter your email" required></div>
+          <div class="auth-field"><label for="register-password">Create password</label><div class="auth-password-wrap"><input id="register-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8"><button class="auth-toggle-password" type="button" data-target="register-password">Show</button></div></div>
+          <div class="auth-field"><label for="register-confirm">Confirm password</label><div class="auth-password-wrap"><input id="register-confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" required minlength="8"><button class="auth-toggle-password" type="button" data-target="register-confirm">Show</button></div></div>
+          <label class="auth-check auth-terms"><input type="checkbox" id="register-terms" required> I agree to the terms and privacy policy.</label>
+          <p class="auth-message" id="register-message" role="status"></p>
+          <button class="auth-submit" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <button type="button" id="auth-show-login">Sign in</button></p>
+      </div>
+      <div id="auth-forgot-panel" class="auth-hidden">
+        <h2>Reset password</h2>
+        <p class="auth-subtitle">Enter your email address to request a password reset.</p>
+        <form class="auth-form" id="forgot-form">
+          <div class="auth-field"><label for="forgot-email">Email address</label><input id="forgot-email" type="email" autocomplete="email" placeholder="Enter your registered email" required></div>
+          <p class="auth-message" id="forgot-message" role="status"></p>
+          <button class="auth-submit" type="submit">Send reset link</button>
+        </form>
+        <p class="auth-switch"><button type="button" id="auth-back-login">Back to sign in</button></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer class="site-footer"><p>SEVA 2.0 · Serve · Empower · Unite</p><p class="footer-note">This is a sample website and is not an official government portal.</p><p class="footer-note">© 2026 SEVA 2.0</p></footer>
+<script src="seva.js"></script>
+<script src="i18n.js"></script>
+
+<script>
+// SEVA category navigation and combined category/search filtering
+(function () {
+  const categorySelect = document.getElementById('scheme-category');
+  const searchInput = document.getElementById('scheme-search');
+  const schemeList = document.getElementById('scheme-list');
+  const feedback = document.getElementById('scheme-feedback');
+  const quickCards = document.querySelectorAll('.quick-card[data-category]');
+  if (!categorySelect || !searchInput || !schemeList) return;
+
+  const cards = Array.from(schemeList.querySelectorAll('.scheme-card[data-category]'));
+  function applySchemeFilters() {
+    const selectedCategory = categorySelect.value;
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const categoryMatches = !selectedCategory || card.dataset.category === selectedCategory;
+      const textMatches = !query || card.textContent.toLocaleLowerCase().includes(query);
+      const visible = categoryMatches && textMatches;
+      card.hidden = !visible;
+      if (visible) visibleCount++;
+    });
+    if (feedback) {
+      feedback.textContent = visibleCount === 0
+        ? 'No schemes found. Try another category or search term.'
+        : selectedCategory
+          ? visibleCount + ' scheme' + (visibleCount === 1 ? '' : 's') + ' found in ' + (categorySelect.options[categorySelect.selectedIndex]?.text || 'this category') + '.'
+          : visibleCount + ' of ' + cards.length + ' schemes shown.';
+    }
+  }
+
+  categorySelect.addEventListener('change', applySchemeFilters);
+  searchInput.addEventListener('input', applySchemeFilters);
+  quickCards.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.category;
+      if (!Array.from(categorySelect.options).some(option => option.value === category)) return;
+      categorySelect.value = category;
+      searchInput.value = '';
+      applySchemeFilters();
+      document.getElementById('schemes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  applySchemeFilters();
+})();
+</script>
+
+
+<script>
+// OCR application flow: entirely client-side simulation; no actual OCR or government submission.
+(function(){
+ const $=id=>document.getElementById(id);
+ const schemeSelect=$('ocr-scheme'), checklist=$('ocr-doc-checklist'), fileInput=$('ocr-files'), fileList=$('ocr-file-list'), start=$('ocr-start');
+ if(!schemeSelect||!fileInput) return;
+ const cards=Array.from(document.querySelectorAll('.scheme-card'));
+ const demoApplications=(()=>{try{return JSON.parse(sessionStorage.getItem('sevaDemoApplications')||'{}')}catch(e){return {}}})(); let currentRef=''; let currentScheme=''; let selectedFiles=[];
+ cards.forEach(card=>{const name=card.querySelector('h3')?.textContent.trim();if(!name)return;const option=document.createElement('option');option.value=name;option.textContent=name;schemeSelect.appendChild(option);});
+ function getDocs(){const card=cards.find(c=>c.querySelector('h3')?.textContent.trim()===schemeSelect.value);if(!card)return[];const lists=card.querySelectorAll('.requirements-content ul');if(lists.length<2)return[];return Array.from(lists[1].querySelectorAll('li')).map(li=>li.textContent.trim()).filter(Boolean);}
+ function renderDocs(){const docs=getDocs();checklist.innerHTML='';if(!docs.length){checklist.innerHTML='<p class="ocr-hint">Choose a scheme to load its checklist.</p>';validate();return;}docs.forEach((doc,i)=>{const label=document.createElement('label');label.className='ocr-doc';const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.dataset.doc=doc;const span=document.createElement('span');span.textContent=doc;label.append(cb,span);checklist.appendChild(label);});validate();}
+ function validate(){const chosen=checklist.querySelectorAll('input[type=checkbox]:checked').length;const okay=!!schemeSelect.value&&selectedFiles.length>0&&chosen>0;start.disabled=!okay;$('ocr-upload-feedback').textContent=!schemeSelect.value?'Choose a scheme to continue.':selectedFiles.length===0?'Select at least one sample document file to continue.':chosen===0?'Select at least one required document.':selectedFiles.length+' sample file(s) ready · '+chosen+' document type(s) selected.';}
+ schemeSelect.addEventListener('change',renderDocs);checklist.addEventListener('change',validate);
+ fileInput.addEventListener('change',()=>{selectedFiles=Array.from(fileInput.files||[]);fileList.textContent=selectedFiles.length?selectedFiles.map(f=>f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)').join(' · '):'No files selected.';validate();});
+ function stage(n){['ocr-upload-stage','ocr-progress-stage','ocr-verified-stage'].forEach((id,i)=>$(id).classList.toggle('ocr-hidden',i!==n-1));[1,2,3].forEach(i=>{$('ocr-step-'+i).classList.toggle('active',i===n);$('ocr-step-'+i).classList.toggle('done',i<n);});}
+ $('ocr-start').addEventListener('click',()=>{if(start.disabled)return;currentScheme=schemeSelect.value;stage(2);$('ocr-progress-title').textContent='Demo verification ready';$('ocr-progress-fill').style.width='72%';const steps=['Sample files received in browser','Document types matched with selected scheme checklist','Demo eligibility fields checked for basic consistency','No real OCR, document authenticity check or government database lookup performed'];$('ocr-progress-list').innerHTML='';steps.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('ocr-progress-list').appendChild(li);});$('ocr-progress-note').textContent='Click Complete Demo Verification to generate a sample reference number.';});
+ $('ocr-back').addEventListener('click',()=>stage(1));
+ $('ocr-complete').addEventListener('click',()=>{const ref='SEVA-DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();currentRef=ref;const age=$('ocr-applicant-age').value;const gender=$('ocr-gender').value;const income=$('ocr-income').value;const docs=Array.from(checklist.querySelectorAll('input:checked')).map(x=>x.dataset.doc);const name=$('ocr-applicant-name').value.trim()||'Demo Applicant';demoApplications[ref]={name,scheme:currentScheme,status:'Verified (Demo)',docs,files:selectedFiles.map(f=>f.name),created:new Date().toLocaleString()};try{sessionStorage.setItem('sevaDemoApplications',JSON.stringify(demoApplications));}catch(e){}$('ocr-reference').textContent=ref;$('ocr-progress-fill').style.width='100%';$('ocr-final-checks').innerHTML='';[ 'Scheme: '+currentScheme,'Applicant: '+name,'Documents selected: '+docs.length,'Sample files attached: '+selectedFiles.length,'Age entered: '+(age||'Not provided'),'Gender: '+(gender||'Not provided'),'Annual income: '+(income?'₹'+Number(income).toLocaleString('en-IN'):'Not provided'),'Result: Demo workflow completed; official eligibility not determined.' ].forEach(t=>{const li=document.createElement('li');li.textContent=t;$('ocr-final-checks').appendChild(li);});stage(3);});
+ $('ocr-track-now').addEventListener('click',()=>{const input=$('application-number');input.value=currentRef;$('application-status').scrollIntoView({behavior:'smooth',block:'center'});$('tracking-form').requestSubmit();});
+ $('ocr-new-application').addEventListener('click',reset);
+ function reset(){schemeSelect.value='';fileInput.value='';selectedFiles=[];fileList.textContent='No files selected.';$('ocr-applicant-name').value='';$('ocr-applicant-age').value='';$('ocr-gender').value='';$('ocr-income').value='';checklist.innerHTML='<p class="ocr-hint">Choose a scheme to load its checklist.</p>';currentRef='';currentScheme='';validate();stage(1);}
+ $('ocr-reset').addEventListener('click',reset);
+ const trackForm=$('tracking-form');if(trackForm){trackForm.addEventListener('submit',function(e){e.preventDefault();const ref=$('application-number').value.trim().toUpperCase();const record=demoApplications[ref];const out=$('tracking-feedback');if(record){out.innerHTML='';const box=document.createElement('div');box.className='ocr-tracking-result';const title=document.createElement('strong');title.textContent='Application found · '+record.status;const details=document.createElement('div');details.textContent='Reference: '+ref+' | Scheme: '+record.scheme+' | Applicant: '+record.name+' | Created: '+record.created;box.append(title,details);out.appendChild(box);}else{out.textContent='No matching demo application found in this browser session. Complete the OCR demo first and use its generated reference number.';}});}
+})();
+</script>
+
+</body>
+</html>
